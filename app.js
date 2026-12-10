@@ -48,7 +48,7 @@ mongodb.initClientDbConnection();
 const app = express();
 
 app.use(cors({
-    exposedHeaders: ['Authorized'],
+    exposedHeaders: ['Authorization'],
     origin:'*'
 }));
 app.use(logger('dev'));

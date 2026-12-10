@@ -7,6 +7,16 @@ const jwt = require('jsonwebtoken');
 const SECRET_KEY = process.env.SECRET_KEY;
 console.log('SECRET_KEY chargée :', !!process.env.SECRET_KEY);
 
+// Ici c'est le callback qui servira à lire tous les users
+exports.getAll = async (req, res, next) => {
+    try {
+        let users = await User.find({});
+
+        return res.status(200).json(users);
+    } catch (error) {
+        return res.status(501).json(error);
+    }
+}
 
 // On esporte le callback afin d'y accéder dans notre gestionnaire de routes
 // Ici c'est le callback qui servira à ajouter un user avec son id

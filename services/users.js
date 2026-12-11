@@ -5,7 +5,7 @@ const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 
 const SECRET_KEY = process.env.SECRET_KEY;
-console.log('SECRET_KEY chargée :', !!process.env.SECRET_KEY);
+//console.log('SECRET_KEY chargée :', !!process.env.SECRET_KEY);
 
 // Ici c'est le callback qui servira à lire tous les users
 exports.getAll = async (req, res, next) => {
